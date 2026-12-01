@@ -35,13 +35,13 @@ SNAPSHOT_PATH = Path(__file__).resolve().parent / "daily_snapshot.json"
 # ▼▼▼ 입력 ① 매일 갱신 ▼▼▼  (어제 20시 틱 이후 화면 값)
 # ############################################################################
 
-TODAY = dt.date(2026, 11, 30)
+TODAY = dt.date(2026, 12, 1)
 
 # [Material 화면] Material inventory in/out summary
 #   자재: (Total in, Total out, Current level).  Current level이 시뮬레이션 시작 재고가 된다.
 MATERIAL_INVENTORY_INOUT = {
-    "M1": (3_994_298, 3_960_000, 34_298),
-    "M2": (12_700_945, 11_994_000, 706_945),
+    "M1": (4_537_329, 4_085_000, 452_329),
+    "M2": (12_700_945, 12_244_000, 456_945),
     "M3": (2_300_900, 2_037_000, 263_900),
 }
 
@@ -51,19 +51,19 @@ MATERIAL_INVENTORY_INOUT = {
 #   도착 예정일은 발주일 + 리드타임(config)으로 계산한다.
 MATERIAL_PLANS = [
     ("M2", "normal", 1_631_055, dt.date(2026, 11, 23), None),
-    ("M1", "normal", 543_031, dt.date(2026, 11, 27), None),
+    ("M1", "normal", 270_671, dt.date(2026, 11, 30), None),
 ]
 
 # [Sales 화면] Sales inventory in/out summary
 #   제품: (Total in, Total out, Current level).  Current level이 시뮬레이션 시작 재고가 된다.
 #   모르는 칸은 None (검산만 건너뛴다).
 SALES_INVENTORY_INOUT = {
-    "P1": (3_960_000, 3_903_700, 56_300),
-    "P2": (2_037_000, 1_970_552, 66_448),
+    "P1": (4_085_000, 4_085_000, 0),
+    "P2": (2_037_000, 2_030_518, 6_482),
 }
 
 # [Ledger 화면] Balance. expected_balance 열의 기준선일 뿐 발주·할인·계획에는 영향이 없다.
-CURRENT_BALANCE = 272_089_771
+CURRENT_BALANCE = 303_755_407
 
 # ############################################################################
 # ▼▼▼ 입력 ② 토요일마다 갱신 ▼▼▼  (제출해서 확정된 이번 주 Production 계획)
@@ -92,6 +92,8 @@ OBSERVED_DEMAND: Dict[str, Dict[dt.date, int]] = {
         dt.date(2026, 11, 25): 170_700,
         dt.date(2026, 11, 26): 171_700,
         dt.date(2026, 11, 27): 179_500,
+        dt.date(2026, 11, 30): 191_100,
+        dt.date(2026, 12, 1): 192_800,
     },
     "P2": {
         dt.date(2026, 11, 21): 58_239,
@@ -103,6 +105,8 @@ OBSERVED_DEMAND: Dict[str, Dict[dt.date, int]] = {
         dt.date(2026, 11, 27): 61_691,
         dt.date(2026, 11, 28): 59_430,
         dt.date(2026, 11, 29): 59_431,
+        dt.date(2026, 11, 30): 59_966,
+        dt.date(2026, 12, 1): 60_459,
     },
 }
 # ############################################################################
